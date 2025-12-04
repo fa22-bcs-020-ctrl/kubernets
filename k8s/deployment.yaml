@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kube-lab-deployment
+  namespace: default
+  labels:
+    app: kube-lab-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kube-lab-app
+  template:
+    metadata:
+      labels:
+        app: kube-lab-app
+    spec:
+      containers:
+      - name: kube-lab-container
+        image: kube-lab-app:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
+          name: http
+          - containerPort: 8080
+            name: http
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
